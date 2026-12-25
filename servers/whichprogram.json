@@ -1,0 +1,18 @@
+{
+  "name": "whichprogram",
+  "site_url": "https://www.whichprogram.com/mcp/help",
+  "mcp_endpoint": "https://www.whichprogram.com/mcp",
+  "transport": "streamable-http",
+  "author": "blogmojo",
+  "language": "TypeScript",
+  "license": null,
+  "stars": 0,
+  "category": "dati-statistiche",
+  "description": "Cerca programmi di affiliazione disponibili in Italia e confronta commissioni, condizioni di pagamento e durata dei cookie per rete. Sola lettura in inglese e tedesco, senza account o chiave API.",
+  "tags": [
+    "italia",
+    "affiliazione",
+    "e-commerce",
+    "commissioni"
+  ]
+}
