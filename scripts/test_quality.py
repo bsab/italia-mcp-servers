@@ -105,6 +105,12 @@ class QualityTests(unittest.TestCase):
         self.assertIn('<option value="readiness">🎯 Ready score ↓</option>', template)
         self.assertIn('<span class="score">🎯 Ready score:', template)
 
+    def test_reset_button_starts_disabled(self):
+        template = (ROOT / "scripts/templates/index.html").read_text(encoding="utf-8")
+        self.assertIn(
+            '<button type="button" id="reset" disabled>Azzera filtri</button>', template
+        )
+
     def test_readme_links_to_evidence_and_displays_review_date(self):
         server = assessed("partial")
         server["_path"] = Path("servers/esempio.json")

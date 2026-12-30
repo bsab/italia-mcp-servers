@@ -33,11 +33,13 @@
   }
   .api code { word-break: break-all; }
   .controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
-  input[type=search], select {
+  input[type=search], select, #reset {
     padding: .5rem .65rem; border: 1px solid var(--line); border-radius: 6px;
     background: var(--bg); color: var(--fg); font: inherit; font-size: .95rem;
   }
   input[type=search] { flex: 1 1 16rem; }
+  #reset { cursor: pointer; }
+  #reset:disabled { color: var(--muted); border-style: dashed; cursor: not-allowed; }
   #count { color: var(--muted); font-size: .875rem; margin-bottom: 1rem; }
   ul { list-style: none; margin: 0; padding: 0; }
   li {
@@ -95,6 +97,7 @@
     <option value="readiness">🎯 Ready score ↓</option>
     <option value="name">Nome A–Z</option>
   </select>
+  <button type="button" id="reset" disabled>Azzera filtri</button>
 </div>
 
 <p id="count" aria-live="polite">Caricamento…</p>
@@ -104,6 +107,7 @@
 
 <script>
 const el = (id) => document.getElementById(id);
+const DEFAULTS = { q: '', category: '', language: '', assessment: '', sort: 'readiness' };
 let servers = [];
 let rubric;
 
@@ -175,6 +179,15 @@ function render() {
         ${(s.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
       </div>
     </li>`).join('');
+  el('reset').disabled = Object.entries(DEFAULTS).every(([id, value]) => el(id).value === value);
+}
+
+function resetFilters(event) {
+  for (const [id, value] of Object.entries(DEFAULTS)) el(id).value = value;
+  render();
+  // Il pulsante si disabilita: da tastiera (detail 0) il focus andrebbe perso.
+  // Con tocco o mouse non va spostato: aprirebbe la tastiera su schermo.
+  if (event.detail === 0) el('q').focus();
 }
 
 function fillSelect(select, values) {
@@ -198,7 +211,8 @@ fetch('catalog.json')
       + '. Non documentato = 0; parziale = metà peso; completo = peso intero. Non valutato non significa zero.';
     fillSelect(el('category'), catalog.categories);
     fillSelect(el('language'), [...new Set(servers.map((s) => s.language))].sort());
-    for (const id of ['q', 'category', 'language', 'assessment', 'sort']) el(id).addEventListener('input', render);
+    for (const id of Object.keys(DEFAULTS)) el(id).addEventListener('input', render);
+    el('reset').addEventListener('click', resetFilters);
     render();
   })
   .catch((error) => {
