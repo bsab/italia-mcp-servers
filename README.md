@@ -13,7 +13,7 @@
   <a href="https://github.com/bsab/italia-mcp-servers/actions/workflows/link-check.yml"><img src="https://github.com/bsab/italia-mcp-servers/actions/workflows/link-check.yml/badge.svg" alt="Link check"/></a>
   <a href="https://github.com/bsab/italia-mcp-servers/actions/workflows/pages.yml"><img src="https://github.com/bsab/italia-mcp-servers/actions/workflows/pages.yml/badge.svg" alt="GitHub Pages"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT License"/></a>
-  <img src="https://img.shields.io/badge/server%20MCP-34-blue.svg" alt="34 server"/>
+  <img src="https://img.shields.io/badge/server%20MCP-35-blue.svg" alt="35 server"/>
   <img src="https://img.shields.io/badge/categorie-6-orange.svg" alt="6 categorie"/>
 <!-- END:badges -->
 </p>
@@ -436,6 +436,14 @@ in fondo; il grassetto indica una scelta editoriale indipendente dal punteggio.
     <td>Python</td>
     <td>Meteo in tempo reale con FastMCP + Gradio</td>
     <td align="center">—</td>
+  </tr>
+  <tr>
+    <td><a href="https://catcasa.io/api/agent/v1?lang=it">CatCasa</a></td>
+    <td align="right">Non valutato</td>
+    <td align="right">0</td>
+    <td>TS</td>
+    <td>Ricerca di affitti a Milano e in altre città per canone, date e tempi di percorrenza. Richiede OAuth</td>
+    <td align="center"><a href="https://catcasa.io/api/agent/v1/mcp" target="_blank" rel="noopener noreferrer" title="Apri endpoint MCP: CatCasa"><kbd>Connetti</kbd></a></td>
   </tr>
   </tbody>
 </table>

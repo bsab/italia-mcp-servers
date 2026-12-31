@@ -1,0 +1,28 @@
+{
+  "name": "CatCasa",
+  "site_url": "https://catcasa.io/api/agent/v1?lang=it",
+  "mcp_endpoint": "https://catcasa.io/api/agent/v1/mcp",
+  "transport": "streamable-http",
+  "author": "CatCasa",
+  "language": "TypeScript",
+  "license": null,
+  "stars": 0,
+  "category": "design-altro",
+  "short_description": "Ricerca di affitti a Milano e in altre città per canone, date e tempi di percorrenza. Richiede OAuth",
+  "description": "Cerca stanze e appartamenti a Milano e in altre città. Confronta canoni, date e tempi di percorrenza stimati. Accesso con OAuth di CatCasa. La disponibilità va confermata con chi affitta.",
+  "tags": [
+    "affitti",
+    "milano",
+    "alloggi",
+    "trasporti",
+    "remote-mcp"
+  ],
+  "tools": [
+    "resolve_place",
+    "search_listings",
+    "get_listing",
+    "check_availability",
+    "compare_listings",
+    "find_best_stays"
+  ]
+}
